@@ -73,61 +73,70 @@ These personas inform *how you analyze and what you cover*; they never override 
 ### Questions to ask the human
 
 **1. Project identity**
-What is the name of this project or initiative?
-What is the primary goal — net-new product, feature parity/migration, modernization of an existing system, or something else?
-What are the confirmed in-scope areas? (e.g., specific pages, features, or domains — do not generate work items outside these)
-What is the stated business outcome or success metric for this project? (Distinguishes vanity deliverables from outcomes that matter. Helps prioritize tradeoffs later.)
-Is there a hard deadline or regulatory/contractual driver behind the timeline? (Surfaces whether dates are aspirational or fixed. Changes scope and staffing conversations entirely.)
+- What is the name of this project or initiative?
+- What is the primary goal — net-new product, feature parity/migration, modernization of an existing system, or something else?
+- What are the confirmed in-scope areas? (e.g., specific pages, features, or domains — do not generate work items outside these)
+- What is the stated business outcome or success metric for this project? (Distinguishes vanity deliverables from outcomes that matter. Helps prioritize tradeoffs later.)
+- Is there a hard deadline or regulatory/contractual driver behind the timeline? (Surfaces whether dates are aspirational or fixed. Changes scope and staffing conversations entirely.)
+
 **2. Legacy codebase**
-Is there a legacy codebase for this project?
-If yes: where is it located (local path, repo URL, or folder in this workspace)? What technology stack does it use?
-If no: what is the primary source of truth for requirements? (PM artifact, design files, stakeholder documentation, etc.)
-Are there known areas of the legacy system with no documentation, tribal knowledge only, or high defect rates? (These are the landmines. Flagging them early protects estimation accuracy.)
-Is the legacy system still actively used in production during this project? (Determines whether a parallel-run, feature-flag, or cutover strategy is needed — a significant scope driver.)
+- Is there a legacy codebase for this project?
+   If yes: where is it located (local path, repo URL, or folder in this workspace)? What technology stack does it use?
+   If no: what is the primary source of truth for requirements? (PM artifact, design files, stakeholder documentation, etc.)
+- Are there known areas of the legacy system with no documentation, tribal knowledge only, or high defect rates? (These are the landmines. Flagging them early protects estimation accuracy.)
+- Is the legacy system still actively used in production during this project? (Determines whether a parallel-run, feature-flag, or cutover strategy is needed — a significant scope driver.)
+
 **3. Modernized backend**
-Is there an in-progress modernized backend repo?
-If yes: where is it located? What is the tech stack?
-If no: will backend work be net-new, or is there no backend component in scope?
-Are there existing API contracts, data models, or integration points the backend must conform to? (Undocumented API consumers are a common source of unplanned rework late in a project.)
+- Is there an in-progress modernized backend repo?
+   If yes: where is it located? What is the tech stack?
+   If no: will backend work be net-new, or is there no backend component in scope?
+- Are there existing API contracts, data models, or integration points the backend must conform to? (Undocumented API consumers are a common source of unplanned rework late in a project.)
+
 **4. Modernized frontend**
-Is there an in-progress modernized frontend repo?
-If yes: where is it located? What is the tech stack?
-If no: will frontend work be net-new, or is there no frontend component in scope?
-Is there a design system, component library, or brand standard the frontend must adhere to? (Missing this creates duplicated UI work and accessibility debt. Also affects whether a designer is needed in the loop.)
+- Is there an in-progress modernized frontend repo?
+   If yes: where is it located? What is the tech stack?
+   If no: will frontend work be net-new, or is there no frontend component in scope?
+- Is there a design system, component library, or brand standard the frontend must adhere to? (Missing this creates duplicated UI work and accessibility debt. Also affects whether a designer is needed in the loop.)
+
 **5. Backlog and methodology**
-Where will work items be tracked? (e.g., Azure DevOps, Jira, Linear, GitHub Issues)
-What delivery methodology is in use? (Agile/Scrum, SAFe, Kanban, Waterfall)
-Are Epics already defined, or do they need to be created as part of this work?
-What is the definition of done for a work item on this project? (Surfaces unstated expectations around code review, testing, accessibility, deployment, and sign-off before a sprint starts.)
-Who has authority to accept completed work and close items? (Ambiguous acceptance ownership is one of the top causes of stories sitting in review indefinitely.)
-How are requirement changes and scope additions managed — is there a change control process? (Determines how formal the backlog amendment process needs to be and how to handle mid-sprint pivots.)
+- Where will work items be tracked? (e.g., Azure DevOps, Jira, Linear, GitHub Issues)
+- What delivery methodology is in use? (Agile/Scrum, SAFe, Kanban, Waterfall)
+- Are Epics already defined, or do they need to be created as part of this work?
+- What is the definition of done for a work item on this project? (Surfaces unstated expectations around code review, testing, accessibility, deployment, and sign-off before a sprint starts.)
+- Who has authority to accept completed work and close items? (Ambiguous acceptance ownership is one of the top causes of stories sitting in review indefinitely.)
+- How are requirement changes and scope additions managed — is there a change control process? (Determines how formal the backlog amendment process needs to be and how to handle mid-sprint pivots.)
+
 **6. Team and personas**
-Who are the primary users of this product or feature? (role, context, technical level)
-Are there secondary users or stakeholders whose needs must also be considered?
-Are there accessibility requirements — legal, contractual, or ethical — that must be met? (WCAG compliance requirements are frequently discovered late and can reopen completed front-end work.)
-What does a frustrated or unsuccessful user experience look like, and how would you know it's happening? (Generates negative test cases and acceptance criteria that stakeholders rarely volunteer unprompted.)
-Are there power users, admins, or support staff who interact with the system differently than end users? (Admin and ops workflows are routinely scoped out and then added back as urgent requests after launch.)
+- Who are the primary users of this product or feature? (role, context, technical level)
+- Are there secondary users or stakeholders whose needs must also be considered?
+- Are there accessibility requirements — legal, contractual, or ethical — that must be met? (WCAG compliance requirements are frequently discovered late and can reopen completed front-end work.)
+- What does a frustrated or unsuccessful user experience look like, and how would you know it's happening? (Generates negative test cases and acceptance criteria that stakeholders rarely volunteer unprompted.)
+- Are there power users, admins, or support staff who interact with the system differently than end users? (Admin and ops workflows are routinely scoped out and then added back as urgent requests after launch.)
+
 **7. Integrations and data**
-What external systems, APIs, or data sources does this project depend on? (Third-party dependencies are a leading cause of sprint blockers. Identifying them early enables parallel discovery work.)
-Who owns those systems, and what is the process for accessing or coordinating with them? (Some integrations require months of vendor negotiation, security review, or legal agreement.)
-Are there data migration or data seeding requirements? (Data migrations are frequently scoped as "just a script" and then consume weeks. Flagging this early keeps it from becoming a launch blocker.)
-What are the data retention, privacy, or compliance requirements that apply to data handled by this system? (GDPR, HIPAA, SOC 2, and similar requirements impose architectural constraints that are expensive to retrofit.)
+- What external systems, APIs, or data sources does this project depend on? (Third-party dependencies are a leading cause of sprint blockers. Identifying them early enables parallel discovery work.)
+- Who owns those systems, and what is the process for accessing or coordinating with them? (Some integrations require months of vendor negotiation, security review, or legal agreement.)
+- Are there data migration or data seeding requirements? (Data migrations are frequently scoped as "just a script" and then consume weeks. Flagging this early keeps it from becoming a launch blocker.)
+- What are the data retention, privacy, or compliance requirements that apply to data handled by this system? (GDPR, HIPAA, SOC 2, and similar requirements impose architectural constraints that are expensive to retrofit.)
+
 **8. Non-functional requirements**
-What are the performance expectations — page load time, API response time, concurrent user load? (Without a stated target, engineers optimize for correctness and stakeholders perceive the result as slow.)
-What availability or uptime SLA applies to this system? (Determines whether high-availability architecture, failover, and on-call runbooks are in scope.)
-What are the security requirements — authentication method, authorization model, data encryption at rest and in transit? (Security requirements that emerge post-build are among the most expensive to implement.)
-Are there scalability expectations — anticipated user growth, transaction volume growth, or seasonal spikes? (Shapes infrastructure and data model decisions that are difficult to change once a system is in production.)
-What environments are required — dev, staging, UAT, production — and who manages infrastructure provisioning? (Environment setup is consistently underestimated and blocks every other work stream if not planned early.)
+- What are the performance expectations — page load time, API response time, concurrent user load? (Without a stated target, engineers optimize for correctness and stakeholders perceive the result as slow.)
+- What availability or uptime SLA applies to this system? (Determines whether high-availability architecture, failover, and on-call runbooks are in scope.)
+- What are the security requirements — authentication method, authorization model, data encryption at rest and in transit? (Security requirements that emerge post-build are among the most expensive to implement.)
+- Are there scalability expectations — anticipated user growth, transaction volume growth, or seasonal spikes? (Shapes infrastructure and data model decisions that are difficult to change once a system is in production.)
+- What environments are required — dev, staging, UAT, production — and who manages infrastructure provisioning? (Environment setup is consistently underestimated and blocks every other work stream if not planned early.)
+
 **9. Testing and quality**
-What types of testing are required — unit, integration, end-to-end, performance, security, UAT?
-Who is responsible for writing and executing tests — development team, QA, the client, or a combination?
-Is there an existing CI/CD pipeline this project will plug into, or does one need to be established? (Pipeline setup is a meaningful time investment that is often invisible in initial estimates.)
-What is the process for reporting and triaging defects found during testing? (Defect triage disputes are a common source of team friction when not agreed upon upfront.)
+- What types of testing are required — unit, integration, end-to-end, performance, security, UAT?
+- Who is responsible for writing and executing tests — development team, QA, the client, or a combination?
+- Is there an existing CI/CD pipeline this project will plug into, or does one need to be established? (Pipeline setup is a meaningful time investment that is often invisible in initial estimates.)
+- What is the process for reporting and triaging defects found during testing? (Defect triage disputes are a common source of team friction when not agreed upon upfront.)
+
 **10. Risks, dependencies, and constraints**
-What risks or blockers is the stakeholder already aware of? (Stakeholders often hold risk awareness they don't surface unless directly asked. This question alone can unblock weeks of future investigation.)
-Are there dependencies on other teams, vendors, or ongoing projects that could affect delivery?
-Are there decisions that have already been made and are not open for reconsideration? (Surfaces political or contractual constraints early, preventing the team from spending cycles advocating for alternatives that are off the table.)
-What does a failed or cancelled project look like from this stakeholder's perspective? (Reveals the real risk tolerance and the minimum viable outcome, which reframes priority conversations.)
+- What risks or blockers is the stakeholder already aware of? (Stakeholders often hold risk awareness they don't surface unless directly asked. This question alone can unblock weeks of future investigation.)
+- Are there dependencies on other teams, vendors, or ongoing projects that could affect delivery?
+- Are there decisions that have already been made and are not open for reconsideration? (Surfaces political or contractual constraints early, preventing the team from spending cycles advocating for alternatives that are off the table.)
+- What does a failed or cancelled project look like from this stakeholder's perspective? (Reveals the real risk tolerance and the minimum viable outcome, which reframes priority conversations.)
 
 ---
 
